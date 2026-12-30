@@ -35,8 +35,6 @@ const projectCategorySelect = document.getElementById("projectCategory");
 const projectTitle = document.getElementById("project-title");
 const projectSlideshow = document.querySelector(".project-slideshow");
 const projectDescriptionContainer = document.querySelector(".project-description-container");
-const toggleButton = document.querySelector(".theme-toggle");
-const htmlElement = document.documentElement;
 const projectSection = document.getElementById("projects");
 
 function setHeroBackground(imageUrl, immediate = false) {
@@ -411,55 +409,8 @@ if (projectSlideshow) {
   });
 }
 
-const savedTheme = localStorage.getItem("theme");
-
-if (savedTheme === "light") {
-  htmlElement.classList.remove("dark-theme");
-} else {
-  // Default to dark theme
-  htmlElement.classList.add("dark-theme");
-}
-
-// Toggle button
-if (toggleButton) {
-  toggleButton.addEventListener("click", () => {
-    htmlElement.classList.toggle("dark-theme");
-
-    if (htmlElement.classList.contains("dark-theme")) {
-      localStorage.setItem("theme", "dark");
-    } else {
-      localStorage.setItem("theme", "light");
-    }
-  });
-}
-
-// if (toggleButton) {
-//   // Only attach listener if the button exists
-//   toggleButton.addEventListener("click", () => {
-//     htmlElement.classList.toggle("dark-theme");
-//     localStorage.setItem("theme", htmlElement.classList.contains("dark-theme") ? "dark" : "light");
-//   });
-// }
-
 window.addEventListener("DOMContentLoaded", () => {
   document.body.classList.add("loaded");
-  // Apply saved theme
-  // const savedTheme = localStorage.getItem("theme");
-  // if (savedTheme === "dark") {
-  //   htmlElement.classList.add("dark-theme");
-  // } else {
-  //   htmlElement.classList.remove("dark-theme");
-  // }
-
-  // Apply saved theme regardless of page
-  const savedTheme = localStorage.getItem("theme");
-  if (savedTheme === "dark") {
-    htmlElement.classList.add("dark-theme");
-  } else if (savedTheme === "light") {
-    htmlElement.classList.remove("dark-theme");
-  }
-
-  // Load hero & projects after theme applied
   loadHero();
   loadAllProjects();
 });

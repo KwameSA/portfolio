@@ -1,3 +1,17 @@
+@font-face {
+  font-family: "Poppins";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/poppins-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/poppins-600.woff2") format("woff2");
+}
+
 /* ==============================
    VARIABLES / THEMES
 ============================== */
@@ -11,6 +25,11 @@
   --primary-color: #172a3a;
   --accent-mint: #48bf91;
   --accent-yellow: #ffd166;
+  --navy: #14284b;
+  --navy-line: #3a4f75;
+  --gold: #f2b83b;
+  --on-navy: #ffffff;
+  --on-navy-soft: #d3dbe8;
   --button-bg: var(--accent-mint);
   --button-text: var(--text-light);
   --button-hover: #3aa97e;
@@ -64,6 +83,7 @@
 }
 
 body {
+  min-height: 100vh;
   font-family: "Poppins", "Segoe UI", sans-serif;
   background-color: var(--bg-color);
   color: var(--text-color);
@@ -102,53 +122,127 @@ h3 {
 }
 
 /* ==============================
-   NAVIGATION
+   SITE HEADER AND FOOTER, drawn by site-frame.js
 ============================== */
-.site-nav {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  padding: 1.5rem 2rem;
-  background-color: var(--bg-soft);
-  font-weight: 500;
-  border-bottom: 1px solid var(--border-color);
-  backdrop-filter: blur(12px);
+site-header {
+  display: block;
   position: sticky;
   top: 0;
   z-index: 100;
-  border-radius: 8px;
+  background-color: var(--navy);
+  border-bottom: 1px solid var(--navy-line);
 }
 
-.site-nav a {
+.site-header-row,
+.site-footer-row {
+  display: flex;
+  align-items: center;
+  max-width: 1184px;
+  margin: 0 auto;
+}
+
+.site-header-row {
+  gap: 28px;
+  padding: 16px 32px;
+  font-size: 15px;
+}
+
+.site-header-row a,
+.site-footer-row a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--on-navy-soft);
   text-decoration: none;
-  color: var(--primary-color);
-  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.site-header-row .site-name {
+  margin-right: auto;
+  color: var(--on-navy);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.site-menu {
+  display: flex;
+  gap: 28px;
+}
+
+.site-menu a {
+  border-block: 3px solid transparent;
+}
+
+.site-menu a[aria-current] {
+  color: var(--on-navy);
+  border-bottom-color: var(--gold);
+  font-weight: 600;
+}
+
+.site-menu a:hover,
+.site-footer-row a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.site-header-row .resume-link {
+  padding: 0 16px;
+  border: 1px solid var(--gold);
   border-radius: 6px;
-  transition:
-    background-color var(--transition-speed),
-    color var(--transition-speed);
+  color: var(--gold);
+  font-weight: 600;
 }
 
-.site-nav a:hover {
-  background-color: var(--accent-yellow);
-  color: #000;
+.site-header-row .resume-link:hover {
+  background-color: var(--gold);
+  color: var(--navy);
 }
 
-.theme-toggle {
+.theme-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--navy-line);
+  border-radius: 6px;
+}
+
+.theme-button,
+.theme-button:hover {
   background-color: transparent;
-  padding: 8px 12px;
-  cursor: pointer;
-  font-size: 18px;
-  color: var(--primary-color);
-  transition:
-    background-color var(--transition-speed),
-    transform 0.2s;
+  color: var(--on-navy);
 }
 
-.theme-toggle:hover {
-  background-color: var(--accent-yellow);
-  color: var(--text-light);
-  transform: scale(1.1);
+.theme-button:hover {
+  border-color: var(--gold);
+}
+
+.site-header-row :focus-visible,
+.site-footer-row :focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* On a page shorter than the window, this holds the footer at the bottom of the window. */
+site-footer {
+  display: block;
+  position: sticky;
+  top: 100vh;
+  background-color: var(--navy);
+}
+
+.site-footer-row {
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding: 24px 32px;
+  color: var(--on-navy-soft);
+  font-size: 14px;
+}
+
+.site-footer-row span {
+  margin-left: auto;
 }
 
 /* ==============================
@@ -505,6 +599,8 @@ button:hover {
    PROJECTS SECTION
 ============================== */
 .projects {
+  /* Keeps the project title clear of the header when a link scrolls here. */
+  scroll-margin-top: 48px;
   padding: 80px 20px;
   background:
     linear-gradient(140deg, color-mix(in srgb, var(--bg-soft) 92%, transparent), color-mix(in srgb, var(--bg-color) 86%, transparent)),
@@ -767,19 +863,40 @@ button:hover {
 }
 
 /* ==============================
-   FOOTER
-============================== */
-footer {
-  margin-top: 40px;
-  font-size: 14px;
-  color: #777;
-  text-align: center;
-}
-
-/* ==============================
    RESPONSIVE - MOBILE
 ============================== */
 @media screen and (max-width: 768px) {
+  /* ---------- SITE HEADER AND FOOTER ---------- */
+  .site-header-row {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding: 12px 16px 0;
+  }
+
+  .site-header-row .site-name {
+    font-size: 17px;
+  }
+
+  .site-menu {
+    order: 1;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 13px;
+  }
+
+  .site-header-row .resume-link {
+    padding: 0 13px;
+  }
+
+  .site-footer-row {
+    gap: 8px 20px;
+    padding: 20px 16px 28px;
+  }
+
+  .site-footer-row span {
+    margin-left: 0;
+  }
+
   /* ---------- HERO CONTENT ---------- */
   .hero {
     height: auto;

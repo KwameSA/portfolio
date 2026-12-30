@@ -7,19 +7,10 @@
     <title>Document Viewer | Samuel Akuffo</title>
     <link rel="stylesheet" href="main.css" />
     <link rel="stylesheet" href="documents.css" />
-    <script>
-      const theme = localStorage.getItem("theme");
-      if (theme === "dark") {
-        document.documentElement.classList.add("dark-theme");
-      }
-    </script>
+    <script src="site-frame.js"></script>
   </head>
   <body>
-    <nav class="site-nav">
-      <a href="index.html">Home</a>
-      <a href="documents.html">Documents</a>
-      <button class="theme-toggle" aria-label="Toggle Theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
-    </nav>
+    <site-header section="documents"></site-header>
 
     <div class="documents-page">
       <h2>Job Documents</h2>
@@ -49,7 +40,7 @@
         <li><a href="viewer.html?doc=smartdmv.pdf">Smart DMV - Digital Verification System</a></li>
       </ul>
     </div>
-    <script src="https://kit.fontawesome.com/d1e470b967.js" crossorigin="anonymous"></script>
-    <script src="./scripts.js" defer></script>
+
+    <site-footer></site-footer>
   </body>
 </html>
