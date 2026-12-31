@@ -29,3 +29,13 @@ An address with an unknown kind shows every project, because a visitor can do no
 ## The Work page shows a small copy of each project's first picture
 
 images/thumbnails holds one picture per project, named by its id, 720 by 405 pixels. The whole screenshot is kept and the empty space takes the colour of its edge, so no diagram is cut. With the full screenshots, the first view loaded 2.7 MB in a trial and took about 15 seconds on a slow connection, against 0.4 MB and 3 seconds with small copies. The cost is one more picture to make for each new project. The test fails when one is missing, but it cannot tell when a copy no longer matches its screenshot.
+
+## A project page shows one large screenshot that the buttons change
+
+project.html draws the project named in its address, and the buttons and small pictures swap one large picture. A row of all the screenshots that slides sideways was tried beside it on four projects. That row could be swiped and showed the next screenshot in about 0.2 seconds on a slow connection, against 0.5 to 1.2 seconds, but the page loaded 374 to 836 KB against 212 to 455 KB. The cost is that a swipe does nothing on a phone.
+
+The large picture is a link to its own file, because some screenshots are over 9,000 pixels wide and the browser already knows how to zoom a picture. Going back returns to the same screenshot when the browser still holds the page in memory, and to the first one when it does not.
+
+## Every screenshot has a small copy in images/small
+
+The row under the large picture uses copies of 192 by 120 pixels. With the full screenshots in that row, the page took 7 to 34 seconds on a slow connection, against 2 to 3 seconds with copies. A copy sits under the same folder and file name as its screenshot, with .webp added, so changing the order of a project's screenshots cannot mix them up. The cost is one more picture to make for each new screenshot. The test fails when one is missing, but it cannot tell when a copy no longer matches its screenshot.
