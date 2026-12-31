@@ -1,14 +1,14 @@
 /* === DOCUMENTS PAGE === */
 .documents-page {
   padding: 40px 20px;
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  background-color: var(--page);
+  color: var(--text);
 }
 
 .documents-page h2 {
   font-size: 24px;
-  color: var(--primary-color);
-  border-bottom: 2px solid var(--accent-yellow);
+  color: var(--heading);
+  border-bottom: 2px solid var(--gold);
   padding-bottom: 6px;
   margin-top: 40px;
   margin-bottom: 20px;
@@ -26,18 +26,18 @@
 .documents-page li a {
   display: block;
   padding: 14px 20px;
-  border: 2px solid var(--accent-mint);
+  border: 2px solid var(--outline);
   border-radius: 8px;
   text-decoration: none;
-  color: var(--text-color);
+  color: var(--text);
   font-weight: 500;
-  background-color: var(--bg-card);
+  background-color: var(--card);
   transition: background-color var(--transition-speed) ease, transform 0.2s ease, color var(--transition-speed) ease, border-color var(--transition-speed) ease;
 }
 
 .documents-page li a:hover {
-  background-color: var(--bg-soft);
+  background-color: var(--soft);
   transform: translateY(-1px);
-  color: var(--primary-color);
-  border-color: var(--accent-yellow);
+  color: var(--heading);
+  border-color: var(--link);
 }

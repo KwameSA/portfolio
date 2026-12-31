@@ -2,8 +2,8 @@
   display: flex;
   gap: 20px;
   padding: 40px;
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  background-color: var(--page);
+  color: var(--text);
   align-items: flex-start;
 }
 
@@ -20,7 +20,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--border-color) transparent;
+  scrollbar-color: var(--line) transparent;
 }
 
 .thumbnail-list::-webkit-scrollbar {
@@ -32,35 +32,35 @@
 }
 
 .thumbnail-list::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--border-color) 78%, transparent);
+  background: color-mix(in srgb, var(--line) 78%, transparent);
   border-radius: 999px;
 }
 
 .thumbnail-list::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--accent-mint) 40%, var(--border-color));
+  background: color-mix(in srgb, var(--link) 40%, var(--line));
 }
 
 .thumb {
   width: 100%;
   padding: 10px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--line);
   cursor: pointer;
-  background: var(--bg-card);
+  background: var(--card);
   text-align: center;
   border-radius: 6px;
   transition: background var(--transition-speed), border var(--transition-speed), color var(--transition-speed);
-  color: var(--text-color);
+  color: var(--text);
   font: inherit;
 }
 
-.thumb:hover {
-  background: var(--bg-soft);
+.thumb:not(.active-thumb):hover {
+  background: var(--soft);
 }
 
 .active-thumb {
-  background-color: var(--accent-mint);
-  border-color: var(--accent-yellow);
-  color: var(--text-light);
+  background-color: var(--green-button);
+  border-color: var(--gold);
+  color: var(--on-green);
 }
 
 /* Main Viewer */
@@ -70,11 +70,11 @@
   flex-direction: column;
   align-items: center;
   gap: 20px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--line);
   padding: 20px;
-  background: var(--bg-card);
+  background: var(--card);
   min-height: calc(100vh - 160px);
-  color: var(--text-color);
+  color: var(--text);
 }
 
 .pdf-page-container {
@@ -88,7 +88,7 @@
   box-shadow: 0 0 5px var(--shadow-soft);
   max-width: 100%;
   height: auto;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--line);
   border-radius: 6px;
   background: #fff;
 }
@@ -97,8 +97,8 @@
 .download-link {
   display: block;
   padding: 6px 12px;
-  background: var(--button-bg);
-  color: var(--button-text);
+  background: var(--green-button);
+  color: var(--on-green);
   text-decoration: none;
   border-radius: 4px;
   font-size: 14px;
@@ -107,7 +107,7 @@
 }
 
 .download-link:hover {
-  background: var(--button-hover);
+  background: var(--green-button-hover);
   transform: scale(1.05);
 }
 

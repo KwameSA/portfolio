@@ -14,8 +14,8 @@ function addressOf(page) {
 }
 
 function switchTheme() {
-  const isDark = document.documentElement.classList.toggle("dark-theme");
-  localStorage.setItem("theme", isDark ? "dark" : "light");
+  const isLight = document.documentElement.classList.toggle("light-theme");
+  localStorage.setItem("theme", isLight ? "light" : "dark");
 }
 
 // <site-header section="documents"> marks Documents in the menu. A page outside the menu leaves section out.
@@ -63,9 +63,8 @@ class SiteFooter extends HTMLElement {
 customElements.define("site-header", SiteHeader);
 customElements.define("site-footer", SiteFooter);
 
-// Dark is the default. Reading the saved choice comes last because it fails in a browser that blocks
-// storage, and by then the header, the footer and the dark theme are already set.
-document.documentElement.classList.add("dark-theme");
+// main.css is dark unless this adds the light theme. Reading the saved choice comes last because it
+// fails in a browser that blocks storage, and by then the header and the footer are already set.
 if (localStorage.getItem("theme") === "light") {
-  document.documentElement.classList.remove("dark-theme");
+  document.documentElement.classList.add("light-theme");
 }
