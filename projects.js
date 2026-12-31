@@ -2,6 +2,13 @@
 // Load this file before any script that calls loadProjects().
 
 const categories = ["systems", "development", "data", "cloud"];
+const families = {
+  software: "Software and AI engineering",
+  systems: "Systems analysis and architecture",
+  data: "Data and analytics",
+};
+const tags = ["AI", "Analytics", "Cloud", "Data modeling", "Framework", "Full stack", "ML", "Python", "Security", "SQL", "Time series", "Web app"];
+const statuses = ["done", "in progress"];
 const descriptionSections = ["purpose", "role", "outcome", "learned"];
 const linkNames = ["repository", "live", "demo"];
 
@@ -32,7 +39,13 @@ function findMistakes(projects) {
     usedIds.add(project.id);
 
     expect(project.title, "title is missing");
+    expect(project.shortTitle, "shortTitle is missing");
+    expect(project.summary, "summary is missing");
     expect(categories.includes(project.category), `category "${project.category}" is not one of ${categories.join(", ")}`);
+    expect(project.family in families, `family "${project.family}" is not one of ${Object.keys(families).join(", ")}`);
+    expect(tags.includes(project.tag), `tag "${project.tag}" is not one of ${tags.join(", ")}`);
+    expect(statuses.includes(project.status), `status "${project.status}" is not one of ${statuses.join(", ")}`);
+    expect(typeof project.featured === "boolean", "featured is not true or false");
 
     for (const section of descriptionSections) {
       expect(project.description?.[section], `description.${section} is missing`);

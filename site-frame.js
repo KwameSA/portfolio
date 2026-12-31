@@ -4,7 +4,7 @@
 const siteRoot = new URL(".", document.currentScript.src);
 
 const menu = [
-  { section: "work", label: "Work", page: "index.html#projects" },
+  { section: "work", label: "Work", page: "work.html" },
   { section: "documents", label: "Documents", page: "documents.html" },
 ];
 
