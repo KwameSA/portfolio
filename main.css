@@ -113,6 +113,34 @@ h3 {
   font-weight: bold;
 }
 
+/* The small rounded labels on a project card and at the top of a project page. */
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.labels span {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.labels .featured-label {
+  border-color: var(--gold);
+  background-color: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.labels .progress-label {
+  border: 1px dashed var(--outline);
+  color: var(--text);
+  font-weight: 600;
+}
+
 /* ==============================
    SITE HEADER AND FOOTER, drawn by site-frame.js
 ============================== */

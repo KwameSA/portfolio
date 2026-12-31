@@ -51,10 +51,18 @@ function findMistakes(projects) {
       expect(project.description?.[section], `description.${section} is missing`);
     }
 
+    expect(Array.isArray(project.builtWith), "builtWith is missing, write [] when no tools are named");
+
     expect(project.links, "links is missing, write {} when there are none");
     for (const [linkName, address] of Object.entries(project.links ?? {})) {
       expect(linkNames.includes(linkName), `links.${linkName} is not one of ${linkNames.join(", ")}`);
       expect(address.startsWith("https://"), `links.${linkName} does not start with https://`);
+    }
+
+    expect(project.documents, "documents is missing, write [] when there are none");
+    for (const [position, { file, label }] of (project.documents ?? []).entries()) {
+      expect(file, `document ${position + 1} has no file`);
+      expect(label, `document ${position + 1} has no label`);
     }
 
     expect(project.images?.length > 0, "images is missing or empty");

@@ -23,7 +23,7 @@ function drawCard(project) {
     <article class="project-card ${project.featured ? "featured" : ""}">
       <img src="images/thumbnails/${project.id}.webp" alt="" loading="lazy" />
       <div class="card-text">
-        <div class="card-labels">
+        <div class="labels">
           ${project.featured ? '<span class="featured-label">Featured</span>' : ""}
           ${project.status === "in progress" ? '<span class="progress-label">In progress</span>' : ""}
           <span>${project.tag}</span>
