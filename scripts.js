@@ -2,11 +2,7 @@
 let heroSlides = [];
 let currentHeroSlide = 0;
 
-let projectsData = {
-  descriptions: [],
-  images: [],
-  switcher: [],
-};
+let projects = [];
 let currentProject = "Kanba-DO";
 let currentSlideIndex = 0;
 let currentProjectData = null;
@@ -122,28 +118,9 @@ if (heroPrevBtn && heroNextBtn) {
 }
 
 // PROJECTS SECTION
-async function loadAllProjects() {
-  try {
-    // Load descriptions
-    const descRes = await fetch("./data/project_descriptions.json");
-    if (!descRes.ok) throw new Error("Descriptions JSON not found");
-    projectsData.descriptions = await descRes.json();
-
-    // Load images
-    const imgRes = await fetch("./data/project_images.json");
-    if (!imgRes.ok) throw new Error("Images JSON not found");
-    projectsData.images = await imgRes.json();
-
-    // Load switcher
-    const switchRes = await fetch("./data/projects_switcher.json");
-    if (!switchRes.ok) throw new Error("Switcher JSON not found");
-    projectsData.switcher = await switchRes.json();
-
-    // Initialize the project dropdown
-    applyProjectFilter(activeProjectCategory);
-  } catch (err) {
-    console.error("Error loading project data:", err);
-  }
+async function showProjects() {
+  projects = await loadProjects();
+  applyProjectFilter(activeProjectCategory);
 }
 
 function populateProjectDropdown() {
@@ -160,7 +137,7 @@ function populateProjectDropdown() {
 function applyProjectFilter(category) {
   activeProjectCategory = category;
   setProjectCategoryTheme(category);
-  filteredProjects = projectsData.switcher.filter((proj) => category === "all" || proj.category === category);
+  filteredProjects = projects.filter((proj) => category === "all" || proj.category === category);
 
   populateProjectDropdown();
 
@@ -186,76 +163,58 @@ function setProjectCategoryTheme(category) {
 function setCurrentProject(projectId) {
   currentProject = projectId;
 
-  // Set project title
-  const projectInfo = projectsData.switcher.find((p) => p.id === projectId);
-  projectTitle.textContent = projectInfo?.title || "";
+  const project = projects.find((p) => p.id === projectId);
+  projectTitle.textContent = project.title;
 
-  // Set description
-  const descriptionObj = projectsData.descriptions.find((p) => p.id === projectId);
-  const descContainer = document.querySelector(".project-description-container");
-  descContainer.innerHTML = ""; // clear old description
+  projectDescriptionContainer.innerHTML = "";
+  descriptionSections.forEach((section) => {
+    const h3 = document.createElement("h3");
+    h3.textContent = section.charAt(0).toUpperCase() + section.slice(1);
+    const p = document.createElement("p");
+    p.textContent = project.description[section];
+    projectDescriptionContainer.appendChild(h3);
+    projectDescriptionContainer.appendChild(p);
+  });
 
-  if (descriptionObj) {
-    const desc = descriptionObj.description;
-    ["purpose", "role", "outcome", "learned"].forEach((section) => {
-      if (desc[section]) {
-        const h3 = document.createElement("h3");
-        h3.textContent = section.charAt(0).toUpperCase() + section.slice(1);
-        const p = document.createElement("p");
-        p.textContent = desc[section];
-        descContainer.appendChild(h3);
-        descContainer.appendChild(p);
-      }
-    });
+  const linksDiv = document.createElement("div");
+  linksDiv.classList.add("project-links");
 
-    if (desc.links) {
-      const linksDiv = document.createElement("div");
-      linksDiv.classList.add("project-links");
-
-      if (desc.links.repository) {
-        const aRepo = document.createElement("a");
-        aRepo.href = desc.links.repository;
-        aRepo.textContent = "Repository";
-        aRepo.target = "_blank";
-        linksDiv.appendChild(aRepo);
-      }
-
-      if (desc.links.live) {
-        const aLive = document.createElement("a");
-        aLive.href = desc.links.live;
-        aLive.textContent = "Live Demo";
-        aLive.target = "_blank";
-        linksDiv.appendChild(aLive);
-      }
-
-      if (desc.links.demo) {
-        const aDemo = document.createElement("a");
-        aDemo.href = desc.links.demo;
-        aDemo.textContent = "Demo Video";
-        aDemo.target = "_blank";
-        linksDiv.appendChild(aDemo);
-      }
-
-      descContainer.appendChild(linksDiv);
-    }
+  if (project.links.repository) {
+    const aRepo = document.createElement("a");
+    aRepo.href = project.links.repository;
+    aRepo.textContent = "Repository";
+    aRepo.target = "_blank";
+    linksDiv.appendChild(aRepo);
   }
 
-  const imagesObj = projectsData.images.find((p) => p.id === projectId);
-  const slideshow = document.querySelector(".project-slideshow");
-  slideshow.innerHTML = "";
-
-  if (imagesObj) {
-    imagesObj.images.forEach((img, index) => {
-      const imgEl = document.createElement("img");
-      imgEl.src = img.src;
-      imgEl.alt = img.alt;
-      imgEl.classList.add("project-slide");
-      imgEl.style.display = index === 0 ? "block" : "none";
-      slideshow.appendChild(imgEl);
-    });
-
-    currentProjectSlideIndex = 0;
+  if (project.links.live) {
+    const aLive = document.createElement("a");
+    aLive.href = project.links.live;
+    aLive.textContent = "Live Demo";
+    aLive.target = "_blank";
+    linksDiv.appendChild(aLive);
   }
+
+  if (project.links.demo) {
+    const aDemo = document.createElement("a");
+    aDemo.href = project.links.demo;
+    aDemo.textContent = "Demo Video";
+    aDemo.target = "_blank";
+    linksDiv.appendChild(aDemo);
+  }
+
+  projectDescriptionContainer.appendChild(linksDiv);
+
+  projectSlideshow.innerHTML = "";
+  project.images.forEach((img, index) => {
+    const imgEl = document.createElement("img");
+    imgEl.src = img.src;
+    imgEl.alt = img.alt;
+    imgEl.classList.add("project-slide");
+    imgEl.style.display = index === 0 ? "block" : "none";
+    projectSlideshow.appendChild(imgEl);
+  });
+  currentProjectSlideIndex = 0;
 }
 
 function showProjectSlide(index) {
@@ -412,5 +371,5 @@ if (projectSlideshow) {
 window.addEventListener("DOMContentLoaded", () => {
   document.body.classList.add("loaded");
   loadHero();
-  loadAllProjects();
+  showProjects();
 });
