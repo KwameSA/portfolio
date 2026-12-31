@@ -20,9 +20,10 @@ test("data/projects.json has no mistakes", async () => {
   assert.ok(projects.length > 0);
 });
 
-test("every image file exists, with the same capitals", () => {
+test("every image and thumbnail file exists, with the same capitals", () => {
   for (const project of JSON.parse(projectsFile)) {
-    for (const { src } of project.images) {
+    const thumbnail = { src: `images/thumbnails/${project.id}.webp` };
+    for (const { src } of [thumbnail, ...project.images]) {
       const file = path.join(repo, src);
       const folder = path.dirname(file);
       const found = fs.existsSync(folder) && fs.readdirSync(folder).includes(path.basename(file));
@@ -35,7 +36,13 @@ function makeProject(id) {
   return {
     id,
     title: "A title",
+    shortTitle: "Title",
+    summary: "Text",
     category: "data",
+    family: "data",
+    tag: "SQL",
+    status: "done",
+    featured: false,
     description: { purpose: "Text", role: "Text", outcome: "Text", learned: "Text" },
     links: { live: "https://example.com" },
     images: [
@@ -50,7 +57,13 @@ const mistakes = [
   [(project) => delete project.id, "Entry 2: id is missing"],
   [(project) => (project.id = "First"), "First: id is used by an earlier project"],
   [(project) => delete project.title, "Second: title is missing"],
+  [(project) => delete project.shortTitle, "Second: shortTitle is missing"],
+  [(project) => (project.summary = ""), "Second: summary is missing"],
   [(project) => (project.category = "dta"), 'Second: category "dta" is not one of'],
+  [(project) => (project.family = "sofware"), 'Second: family "sofware" is not one of'],
+  [(project) => (project.tag = "cloud"), 'Second: tag "cloud" is not one of'],
+  [(project) => (project.status = "finished"), 'Second: status "finished" is not one of'],
+  [(project) => (project.featured = "yes"), "Second: featured is not true or false"],
   [(project) => delete project.description, "Second: description.purpose is missing"],
   [(project) => delete project.description.learned, "Second: description.learned is missing"],
   [(project) => delete project.links, "Second: links is missing"],

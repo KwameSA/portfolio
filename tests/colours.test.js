@@ -36,6 +36,7 @@ function contrast(one, other) {
 const pairs = [
   ...["--page", "--soft", "--card"].flatMap((background) => [
     ["--text", background, 4.5],
+    ["--quiet-text", background, 4.5],
     ["--heading", background, 4.5],
     ["--link", background, 4.5],
     ["--outline", background, 3],
