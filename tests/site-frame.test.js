@@ -55,7 +55,7 @@ function drawPage({ section = null, savedTheme = null, storageBlocked = false } 
     element.connectedCallback();
     return element.innerHTML;
   };
-  return { header: draw("site-header"), footer: draw("site-footer"), isDark: () => themeClasses.has("dark-theme"), saved, pressThemeButton: () => pressThemeButton() };
+  return { header: draw("site-header"), footer: draw("site-footer"), isDark: () => !themeClasses.has("light-theme"), saved, pressThemeButton: () => pressThemeButton() };
 }
 
 test("every header link is a full address to a file in the repo", () => {
