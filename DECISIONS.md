@@ -13,3 +13,9 @@ The script is a plain one and not a JavaScript module, because browsers refuse t
 Every page gets its projects from loadProjects() in projects.js, which checks data/projects.json before returning it. The test runs the same check, but nothing runs the tests before GitHub Pages publishes, so a forgotten test run would otherwise put a wrong value on the site with no error. The cost is that one mistake leaves the whole project list empty until it is fixed.
 
 The check cannot see whether an image file exists, so the test does that. It compares names letter for letter, because Windows ignores capitals in file names and GitHub Pages does not.
+
+## Each theme has its own list of colours in main.css
+
+Dark is the default, so its list comes first and the light list replaces it when a visitor chooses light. The CSS function light-dark() would put both values on one line and drew the same pages in a trial. It needs a browser from about May 2024 or later, and when an older one was imitated in the light theme, the labels on the green buttons disappeared. The cost is that a new colour goes in both lists, and the test fails when one is missed.
+
+A colour is named for its job because one green cannot do every job on navy. White text needs a dark green behind it, and a link on navy needs a pale one.
