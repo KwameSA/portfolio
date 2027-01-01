@@ -1,116 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <link rel="icon" type="image/x-icon" href="./images/favicon.ico" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Samuel Akuffo, AI Systems and Business Automation Engineer</title>
+    <!-- LinkedIn and other sites read these when someone shares the link. They need full addresses. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kwamesa.github.io/portfolio/" />
+    <meta property="og:title" content="Samuel Akuffo, AI Systems and Business Automation Engineer" />
+    <meta property="og:description" content="I design and build AI systems and automation. See my projects in software, systems analysis and data." />
+    <meta property="og:image" content="https://kwamesa.github.io/portfolio/images/link-preview.jpg" />
     <link rel="stylesheet" href="main.css" />
-    <title>SAMUEL AKUFFO | Portfolio</title>
+    <link rel="stylesheet" href="home.css" />
     <script src="site-frame.js"></script>
   </head>
   <body>
     <site-header></site-header>
 
-    <section class="hero" id="hero" aria-labelledby="hero-heading">
-      <div class="hero-bg hero-bg-primary" aria-hidden="true"></div>
-      <div class="hero-bg hero-bg-secondary" aria-hidden="true"></div>
-      <div class="hero-heading-wrapper">
-        <h2 id="hero-heading" class="section-heading">Introduction</h2>
-      </div>
-
-      <button type="button" class="arrow hero-prev" aria-label="Previous slide">
-        <i class="fa-solid fa-chevron-left"></i>
-      </button>
-
-      <div class="hero-content">
-        <div class="hero-image">
-          <img id="heroImage" src="" alt="Photo of Samuel Akuffo" />
+    <main>
+      <section class="introduction">
+        <div class="page-width">
+          <img src="images/home-photo.webp" alt="Samuel Akuffo" width="640" height="640" />
+          <div class="introduction-text">
+            <p class="job-title">AI Systems and Business Automation Engineer</p>
+            <h1>Samuel Akuffo</h1>
+            <p>Hi, I’m Samuel Nana Boohene Akuffo. At No Fluff Marketing I build internal systems that take methods people used to run by hand and make them repeatable, with a person reviewing the results. I start from the requirements and compare two designs before I write any code, so each system stays simple and every choice has a written reason. I hold a master’s in Information Systems Technology and Management from George Washington University, and I’m an AWS Certified Solutions Architect, Associate. I’m drawn to architecture, in software and in buildings, because a well-made structure makes everything inside it work better.</p>
+            <a class="gold-button" href="work.html">See my work</a>
+          </div>
         </div>
+      </section>
 
-        <div class="hero-text-slider" id="heroSlider">
-          <div class="hero-slide-wrapper" id="heroWrapper"></div>
+      <section class="kinds-of-work">
+        <div class="page-width">
+          <h2>Three kinds of work</h2>
+          <div class="kinds">
+            <a href="work.html?kind=software">
+              <h3>Software and AI engineering</h3>
+              <p><span class="project-count" data-family="software"></span> projects, including Kanba-DO, Apollonia and Rumi.</p>
+              <span class="see-projects">See these projects →</span>
+            </a>
+            <a href="work.html?kind=systems">
+              <h3>Systems analysis and architecture</h3>
+              <p><span class="project-count" data-family="systems"></span> projects, including Smart DMV, Perspectiv and PriceBite.</p>
+              <span class="see-projects">See these projects →</span>
+            </a>
+            <a href="work.html?kind=data">
+              <h3>Data and analytics</h3>
+              <p><span class="project-count" data-family="data"></span> projects, including Falcon 9 landing prediction and bike share demand forecasting.</p>
+              <span class="see-projects">See these projects →</span>
+            </a>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <button type="button" class="arrow hero-next" aria-label="Next slide">
-        <i class="fa-solid fa-chevron-right"></i>
-      </button>
-    </section>
-
-    <section class="projects" id="projects" aria-labelledby="project-title">
-      <div class="project-toolbar">
-        <div class="project-toolbar-spacer" aria-hidden="true"></div>
-        <div class="project-heading">
-          <h2 class="section-heading" id="project-title"></h2>
+      <section class="featured-work page-width">
+        <div class="featured-heading">
+          <h2>Featured work</h2>
+          <a href="work.html">All projects →</a>
         </div>
-        <div class="project-filter">
-          <label class="visually-hidden" for="projectCategory">Filter projects by category</label>
-          <select id="projectCategory" aria-label="Filter projects by category">
-            <option value="all">All Projects</option>
-            <option value="systems">Systems &amp; Product Architecture</option>
-            <option value="development">Application Development</option>
-            <option value="data">Data &amp; Analytics</option>
-            <option value="cloud">Cloud &amp; Infrastructure</option>
-          </select>
-        </div>
+        <div class="featured-cards"></div>
+      </section>
+
+      <div class="closing-boxes page-width">
+        <section>
+          <h2>Outside work</h2>
+          <p>Architecture in buildings interests me as much as architecture in software. I also produce music, explore sound design, and like learning how people behave.</p>
+          <a href="https://soundcloud.com/kwame_deezy" target="_blank">Listen on SoundCloud</a>
+        </section>
+        <section>
+          <h2>Get in touch</h2>
+          <p>Whether you’re hiring, collaborating, or just curious, I’d love to hear from you.</p>
+          <a href="mailto:samuelakuffo.kwame@gmail.com">Email me</a>
+        </section>
       </div>
-      <div class="project-carousel">
-        <button type="button" class="arrow project-prev" aria-label="Previous project image">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-
-        <div class="project-slideshow" id="project-slideshow"></div>
-
-        <button type="button" class="arrow project-next" aria-label="Next project image">
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
-      </div>
-
-      <div class="project-description-container" id="projectDescription">
-        <div class="project-links"></div>
-      </div>
-
-      <div class="project-switcher">
-        <select id="projectSelect" aria-label="Project selection"></select>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <p class="cta-docs">Looking for my <a href="documents.html">resume or transcript?</a> View them <a href="documents.html">here.</a></p>
-
-      <p class="cta-line">Whether you're hiring, collaborating, or just curious — I’d love to hear from you.</p>
-
-      <div class="contact-links">
-        <a href="mailto:samuelakuffo.kwame@gmail.com" class="contact-item">
-          <div class="icon-col"><i class="fa-solid fa-envelope"></i></div>
-          <div class="text-col">Got a question? Let’s chat</div>
-          <div class="icon-col"><i class="fa-solid fa-envelope-open"></i></div>
-        </a>
-
-        <a href="https://www.linkedin.com/in/samuel-akuffo-nb/" class="contact-item" target="_blank">
-          <div class="icon-col"><i class="fa-brands fa-linkedin-in"></i></div>
-          <div class="text-col">Let's Connect on LinkedIn</div>
-          <div class="icon-col"><i class="fa-brands fa-linkedin"></i></div>
-        </a>
-
-        <a href="https://soundcloud.com/kwame_deezy" class="contact-item" target="_blank">
-          <div class="icon-col"><i class="fa-solid fa-music"></i></div>
-          <div class="text-col">Plugging My SoundCloud</div>
-          <div class="icon-col"><i class="fa-brands fa-soundcloud"></i></div>
-        </a>
-
-        <a href="tel:+12407917558" class="contact-item">
-          <div class="icon-col"><i class="fa-solid fa-phone"></i></div>
-          <div class="text-col">Prefer talking? Give me a ring</div>
-          <div class="icon-col"><i class="fa-solid fa-phone-volume"></i></div>
-        </a>
-      </div>
-    </section>
+    </main>
 
     <site-footer></site-footer>
 
-    <script src="https://kit.fontawesome.com/d1e470b967.js" crossorigin="anonymous"></script>
     <script src="projects.js"></script>
-    <script src="./scripts.js"></script>
+    <script src="home.js"></script>
   </body>
 </html>

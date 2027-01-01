@@ -1,0 +1,277 @@
+/* === HOME PAGE === */
+.page-width {
+  max-width: 1184px;
+  margin: 0 auto;
+  padding-inline: 32px;
+}
+
+.introduction {
+  background-color: var(--navy);
+}
+
+.introduction .page-width {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  padding-block: 72px 80px;
+}
+
+.introduction img {
+  width: 320px;
+  height: 320px;
+  border: 5px solid var(--gold);
+  border-radius: 50%;
+}
+
+.introduction-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 620px;
+  color: var(--on-navy-soft);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.introduction .job-title {
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.introduction h1 {
+  color: var(--on-navy);
+  font-size: 54px;
+  line-height: 1.1;
+}
+
+.gold-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 22px;
+  border-radius: 6px;
+  background-color: var(--gold);
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gold-button:hover {
+  background-color: var(--on-navy);
+}
+
+.kinds-of-work {
+  border-bottom: 1px solid var(--line);
+  background-color: var(--soft);
+}
+
+.kinds-of-work .page-width {
+  padding-block: 52px;
+}
+
+.kinds-of-work h2 {
+  margin-bottom: 24px;
+  font-size: 26px;
+}
+
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.kinds a {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--card);
+  color: var(--quiet-text);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.kinds h3 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.kinds p {
+  flex-grow: 1;
+}
+
+.see-projects,
+.featured-heading a {
+  color: var(--link);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kinds a:hover .see-projects,
+.featured-heading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.featured-work {
+  padding-block: 64px 48px;
+}
+
+.featured-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.featured-heading h2 {
+  font-size: 30px;
+}
+
+.featured-heading a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.featured-cards,
+.closing-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.closing-boxes {
+  padding-bottom: 64px;
+}
+
+.closing-boxes section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--soft);
+  font-size: 15px;
+}
+
+.closing-boxes h2 {
+  font-size: 18px;
+}
+
+.closing-boxes p {
+  flex-grow: 1;
+}
+
+.closing-boxes a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 18px;
+  border-radius: 6px;
+  background-color: var(--green-button);
+  color: var(--on-green);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.closing-boxes a:hover {
+  background-color: var(--green-button-hover);
+}
+
+main a:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+.introduction a:focus-visible {
+  outline-color: var(--gold);
+}
+
+@media (max-width: 768px) {
+  .page-width {
+    padding-inline: 16px;
+  }
+
+  .introduction .page-width {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding-block: 28px 36px;
+  }
+
+  .introduction img {
+    width: 112px;
+    height: 112px;
+    border-width: 3px;
+  }
+
+  .introduction-text {
+    align-items: stretch;
+    gap: 16px;
+    font-size: 16px;
+  }
+
+  .introduction .job-title {
+    font-size: 13px;
+  }
+
+  .introduction h1 {
+    font-size: 34px;
+  }
+
+  .kinds-of-work .page-width {
+    padding-block: 28px;
+  }
+
+  .kinds-of-work h2 {
+    margin-bottom: 14px;
+    font-size: 21px;
+  }
+
+  .kinds,
+  .featured-cards,
+  .closing-boxes {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .kinds a {
+    padding: 16px;
+  }
+
+  .featured-work {
+    padding-block: 32px 28px;
+  }
+
+  .featured-heading {
+    margin-bottom: 8px;
+  }
+
+  .featured-heading h2 {
+    font-size: 22px;
+  }
+
+  .closing-boxes {
+    padding-bottom: 36px;
+  }
+
+  .closing-boxes section {
+    padding: 20px 16px;
+  }
+}
