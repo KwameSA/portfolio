@@ -39,3 +39,11 @@ The large picture is a link to its own file, because some screenshots are over 9
 ## Every screenshot has a small copy in images/small
 
 The row under the large picture uses copies of 192 by 120 pixels. With the full screenshots in that row, the page took 7 to 34 seconds on a slow connection, against 2 to 3 seconds with copies. A copy sits under the same folder and file name as its screenshot, with .webp added, so changing the order of a project's screenshots cannot mix them up. The cost is one more picture to make for each new screenshot. The test fails when one is missing, but it cannot tell when a copy no longer matches its screenshot.
+
+## The home page takes its counts and featured cards from the project data
+
+The introduction is written in index.html, and home.js fills in the project counts and the four featured cards from loadProjects(). Writing the whole page by hand was tried beside it. The cards then appeared in 0.4 seconds on a slow connection against 0.9, and a mistake in the data file did not affect them, but every new project or changed summary meant editing two files. The cost is that a mistake in data/projects.json leaves the counts and cards empty until it is fixed. The introduction still shows.
+
+## The home page uses two small pictures made from images/me.jpg
+
+images/home-photo.webp is a square copy at 640 by 640 pixels. On a slow connection at phone width it arrived in 0.5 seconds, against 2.4 for the full photo. images/link-preview.jpg is the picture other sites show when someone shares the link. It holds no words, so a new job title does not make it out of date. The cost is that a new photo means making both again.
